@@ -13,7 +13,11 @@ def signup_func(request):
         form = SignUpForm(request.POST)
         if form.is_valid():
             form.save()
-            #return redirect('login')
+            username = form.cleaned_data['username']
+            password = form.clean_password['password2']
+            user  = authenticate(request, username=username, password=password)
+            login(request, user)
+            return redirect('index')
         else:
             return HttpResponse("Form is valid, content not saved!!!")
     else:
@@ -43,6 +47,8 @@ def login_func(request):
         
     return render(request, 'myapp/login.html', {'loginform': LoginForm()})
 
+        
+        
 
 def logout_func(request):
     logout(request)

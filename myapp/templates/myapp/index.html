@@ -1,20 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" rel="stylesheet" />
-    <title>Django authenticatiion</title>
-</head>
-<body>
-    {% include "myapp/navbar.html" %}
-    <div class="w-2/3 mx-auto mt-2">
+{% extends "myapp/base.html" %}
 
-        <h1 class='text-3xl font-bold text-center'>welcome to site</h1>
-    </div>
+{% block content %}
+<div class="mt-2">
+
+    {% if request.user.is_authenticated %}
+    <h1 class='text-4xl font-semibold text-center'>welcome to onsite</h1>
+    <p class='text-lg font-light w-64 mx-auto capitalize'>you are logged in as {{request.user}}</p>
+    {% else %}
+    <h1 class='text-4xl font-semibold text-center'>This is my site, Welcome</h1>
+    {% endif %}
+</div>
+
+{% endblock content %}
 
 
-    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
-</body>
-</html>

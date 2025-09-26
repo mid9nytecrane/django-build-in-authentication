@@ -2,14 +2,64 @@
 {% extends "myapp/base.html" %}
 
 {% block content %}
-<div class=''>
-    <h1>Signup Page</h1>
-    <form action="" method='post'>
-        {% csrf_token %}
-        {{form.as_p}}
+<div class='min-h-screen flex justify-center items-center bg-gray-50 p-12 px-4 sm:px-6 lg:px-8'>
+    <div class='max-w-md w-full space-y-8'>
+        <h1 class='text-center text-3xl font-semibold'>Signup Page</h1>
+        <p class='text-sm text-gray-500 w-full mx-auto'>
+            Already have an account? Then please<a href="{% url 'login'%}" class='text-blue-600 hover:text-gray-400'> login</a> 
+            first. 
+        </p>
+        <form action="" method='post'>
+            {% csrf_token %}
+            {% comment %} {{form.as_p}} {% endcomment %}
+            
+            <!--first name-->
+            <p class='mb-4'>
+                <label for="id_first_name" class='block text-normal' >First Name</label>
+                <input type="text" name='first_name' maxlength="150" required \
+                id='id_first_name' class='p-4 rounded-lg w-full '>
+            </p>
 
-        <input class='rounded-lg bg-blue-700 text-white hover:bg-blue-500 py-2 px-4' type="submit" value="Signup/Register">
-    </form>
+            <!--last name-->
+            <p class='mb-4'>
+                <label for="id_last_name" class='block text-normal' >Last Name</label>
+                <input type="text" name='last_name' maxlength="150" required \
+                id='id_last_name' class='p-4 rounded-lg w-full '>
+            </p>
+            <!--username-->
+            <p class='mb-4'>
+                <label for="id_username" class='block text-normal' >Username</label>
+                <input type="text" name='username' maxlength="150" required \
+                id='id_username' class='p-4 rounded-lg w-full '>
+            </p>
+            <!--email-->
+            <p class='mb-4'>
+                <label for="id_email" class='block text-normal' >Email Address</label>
+                <input type="email" name='email' maxlength="150" required \
+                id='id_email' class='p-4 rounded-lg w-full '>
+            </p>
+            <!--password1-->
+            <p class='mb-4'>
+                <label for="id_password1" class='block text-normal' >Password</label>
+                <input type="password" name='password1' maxlength="150" required \
+                id='id_password1' class='p-4 rounded-lg w-full '>
+                {% if form.password1.help_text %}
+                    <small class='text-muted form-text'>
+                        {{form.password1.help_text}}
+                    </small>
+                {% endif %}
+            </p>
+            <!--password2-->
+            <p class='my-4 '>
+                <label for="id_password2" class='block text-normal' >Confirm Password</label>
+                <input type="password" name='password2' maxlength="150" required \
+                id='id_password2' class='p-4 rounded-lg w-full '>
+            </p>
+
+           <input type="submit" value='Sign up' \
+           class='bg-blue-600 rounded-md text-white py-4 px-4 w-full text-center text-normal hover:bg-blue-400'>
+        </form>
+    </div>
 </div>
 {% endblock content %}
 
